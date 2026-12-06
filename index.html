@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Techfest IIT Bombay — 30th Edition Cyborg-Themed Landing Page inspired by techfest.org, featuring Competitions, Workshops, Exhibitions, Lecture Series, and Campus Ambassador Cyber-Pass." />
+  <title>Techfest, IIT Bombay | Cyborg Nexus — 30th Edition</title>
+
+  <!-- Google Fonts: Techfest Cinematic Display, Clean Sans & HUD Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Cosmic & Neural Canvas Backdrop -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="cosmic-nebula" aria-hidden="true"></div>
+  <div class="hud-grid-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TECHFEST-STYLE CINEMATIC CYBORG PRELOADER
+       ========================================================= -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Techfest Cyborg Experience">
+    <div class="preloader__frame">
+      <div class="preloader__corners" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="preloader__edition">IIT BOMBAY • 30TH EDITION</div>
+
+      <div class="preloader__emblem">
+        <svg class="preloader__ring" viewBox="0 0 150 150" width="138" height="138" aria-hidden="true">
+          <circle class="ring-track" cx="75" cy="75" r="64" />
+          <circle class="ring-arc ring-arc--outer" cx="75" cy="75" r="64" />
+          <circle class="ring-arc ring-arc--gold" cx="75" cy="75" r="52" />
+          <polygon class="ring-core" points="75,45 101,60 101,90 75,105 49,90 49,60" />
+        </svg>
+        <div class="preloader__percent" id="loader-percent">00%</div>
+      </div>
+
+      <div class="preloader__title">TECHFEST // CYBORG NEXUS</div>
+      <div class="preloader__sub">AN AETHERIAL RENAISSANCE</div>
+      <div class="preloader__log" id="loader-log">INITIALIZING NEURAL INTERFACE...</div>
+
+      <div class="preloader__bar-wrap" aria-hidden="true">
+        <div class="preloader__bar-fill" id="loader-bar"></div>
+      </div>
+
+      <button type="button" class="preloader__skip" id="skip-loader">
+        ENTER TECHFEST &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TECHFEST NAVBAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="brand" aria-label="Techfest IIT Bombay Home">
+        <svg class="brand__logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="url(#tfGrad)" stroke-width="2" />
+          <polygon points="20,9 29,14 29,26 20,31 11,26 11,14" fill="rgba(0,240,255,0.12)" stroke="#f5c451" stroke-width="1.3" />
+          <circle cx="20" cy="20" r="3.4" fill="#00f0ff" />
+          <defs>
+            <linearGradient id="tfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#f5c451" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__main">TECHFEST</span>
+          <span class="brand__sub">IIT BOMBAY • 30TH EDITION</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#verticals" class="nav-link">Events</a>
+        <a href="#architecture" class="nav-link">Cyborg Core</a>
+        <a href="#timeline" class="nav-link">Schedule</a>
+        <a href="#about" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="sys-badge" aria-label="Festival Dates">
+          <span class="sys-badge__dot"></span>
+          DEC 16–18, 2026
+        </span>
+        <a href="#register" class="btn btn--sm btn--gold">CA Portal</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="#hero" class="mobile-link">01 // Home — Cyborg Nexus</a>
+        <a href="#verticals" class="mobile-link">02 // Competitions &amp; Workshops</a>
+        <a href="#architecture" class="mobile-link">03 // Cyborg Core Diagnostics</a>
+        <a href="#timeline" class="mobile-link">04 // Festival Protocol</a>
+        <a href="#about" class="mobile-link">05 // About Techfest</a>
+        <a href="#register" class="mobile-link mobile-link--cta">06 // Mint Cyber-Pass (CA Portal)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (Techfest.org Cinematic Cyborg Showcase)
+         ========================================================= -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content" data-reveal>
+          <div class="hud-pill">
+            <span class="hud-pill__pulse"></span>
+            ASIA'S LARGEST SCIENCE &amp; TECHNOLOGY FESTIVAL
+          </div>
+
+          <p class="hero__theme-tag">30TH EDITION • AN AETHERIAL RENAISSANCE</p>
+
+          <h1 class="hero__title">
+            TECHFEST
+            <span class="text-gradient">CYBORG NEXUS</span>
+          </h1>
+
+          <p class="hero__desc">
+            Where classical ingenuity meets <strong>autonomous cybernetics, humanoid robotics, and neural intelligence</strong> at IIT Bombay's Powai Campus.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#register" class="btn btn--primary btn--lg">
+              <span>Register / Cyber-Pass</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#verticals" class="btn btn--gold-outline btn--lg">
+              Explore Arenas
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div class="metric-card">
+              <span class="metric-card__label">DATES</span>
+              <span class="metric-card__value">16–18 DEC 2026</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-card__label">VENUE</span>
+              <span class="metric-card__value">IIT BOMBAY</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-card__label">PROTOCOL</span>
+              <span class="metric-card__value">CYBORG // 30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal>
+          <div class="cyborg-stage">
+            <div class="cyborg-stage__ring cyborg-stage__ring--outer" aria-hidden="true"></div>
+            <div class="cyborg-stage__ring cyborg-stage__ring--inner" aria-hidden="true"></div>
+            <div class="cyborg-stage__scanline" aria-hidden="true"></div>
+
+            <img
+              src="assets/cyborg-hero.jpg"
+              alt="Techfest IIT Bombay Cybernetic Avatar with glowing cyan neural circuitry"
+              class="cyborg-stage__img"
+              loading="eager"
+            />
+
+            <div class="hud-float hud-float--top">
+              <span class="hud-float__k">EDITION</span>
+              <span class="hud-float__v">TF-30 // POWAI</span>
+            </div>
+            <div class="hud-float hud-float--bottom">
+              <span class="hud-float__k">NEURAL SYNC</span>
+              <span class="hud-float__v">ACTIVE // 99.98%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#verticals" class="scroll-cue" aria-label="Scroll to Techfest Verticals">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-cue__line"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         TECHFEST TELEMETRY TICKER
+         ========================================================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>TECHFEST IIT BOMBAY</span>
+        <span class="ticker__sep">//</span>
+        <span>COMPETITIONS</span>
+        <span class="ticker__sep">//</span>
+        <span>WORKSHOPS</span>
+        <span class="ticker__sep">//</span>
+        <span>EXHIBITIONS</span>
+        <span class="ticker__sep">//</span>
+        <span>THE LECTURE SERIES</span>
+        <span class="ticker__sep">//</span>
+        <span>ROBOWARS</span>
+        <span class="ticker__sep">//</span>
+        <span>CAMPUS AMBASSADOR</span>
+        <span class="ticker__sep">//</span>
+        <span>TECHFEST IIT BOMBAY</span>
+        <span class="ticker__sep">//</span>
+        <span>COMPETITIONS</span>
+        <span class="ticker__sep">//</span>
+        <span>WORKSHOPS</span>
+        <span class="ticker__sep">//</span>
+        <span>EXHIBITIONS</span>
+        <span class="ticker__sep">//</span>
+        <span>THE LECTURE SERIES</span>
+        <span class="ticker__sep">//</span>
+        <span>ROBOWARS</span>
+        <span class="ticker__sep">//</span>
+        <span>CAMPUS AMBASSADOR</span>
+        <span class="ticker__sep">//</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TECHFEST CORE VERTICALS (Mirroring techfest.org)
+         ========================================================= -->
+    <section class="section section--alt" id="verticals">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">01 // FESTIVAL VERTICALS</span>
+          <h2 class="section-head__title">Experience Techfest 2026</h2>
+          <p class="section-head__sub">
+            Discover the flagship pillars of Asia's premier science and technology festival—reimagined through a cybernetic lens.
+          </p>
+        </div>
+
+        <div class="arenas-grid">
+          <article class="arena-card spotlight-card" data-reveal>
+            <div class="arena-card__top">
+              <span class="arena-card__code">PILLAR // 01</span>
+              <span class="arena-card__tag arena-card__tag--gold">FLAGSHIP</span>
+            </div>
+            <div class="arena-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="4" y="7" width="16" height="12" rx="2" />
+                <path d="M9 7V4h6v3M9 12h.01M15 12h.01M8 16h8" />
+              </svg>
+            </div>
+            <h3 class="arena-card__title">Competitions &amp; Robowars</h3>
+            <p class="arena-card__desc">
+              National and international engineering battles spanning International Robowars, AI Security, Aeromodelling, and autonomous robotics.
+            </p>
+            <div class="arena-card__foot">
+              <span>STATUS: REGISTRATIONS OPEN</span>
+              <a href="#register" class="arena-card__link">Deploy Team &rarr;</a>
+            </div>
+          </article>
+
+          <article class="arena-card spotlight-card" data-reveal>
+            <div class="arena-card__top">
+              <span class="arena-card__code">PILLAR // 02</span>
+              <span class="arena-card__tag">CERTIFIED</span>
+            </div>
+            <div class="arena-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" />
+                <path d="M9.5 12l2 2 3.5-4" />
+              </svg>
+            </div>
+            <h3 class="arena-card__title">Hands-On Workshops</h3>
+            <p class="arena-card__desc">
+              Industry-led bootcamps in AI/ML, Ethical Hacking, Full-Stack Systems, and Robotics—complete with official Techfest IIT Bombay certification.
+            </p>
+            <div class="arena-card__foot">
+              <span>STATUS: SEATS FILLING</span>
+              <a href="#register" class="arena-card__link">Reserve Seat &rarr;</a>
+            </div>
+          </article>
+
+          <article class="arena-card spotlight-card" data-reveal>
+            <div class="arena-card__top">
+              <span class="arena-card__code">PILLAR // 03</span>
+              <span class="arena-card__tag">HUMANOIDS</span>
+            </div>
+            <div class="arena-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+            </div>
+            <h3 class="arena-card__title">Global Exhibitions</h3>
+            <p class="arena-card__desc">
+              Walk among futuristic prototypes, global humanoid robotics conclaves, bio-prosthetic labs, and defense tech marvels.
+            </p>
+            <div class="arena-card__foot">
+              <span>STATUS: OPEN ACCESS</span>
+              <a href="#register" class="arena-card__link">Get Expo Pass &rarr;</a>
+            </div>
+          </article>
+
+          <article class="arena-card spotlight-card" data-reveal>
+            <div class="arena-card__top">
+              <span class="arena-card__code">PILLAR // 04</span>
+              <span class="arena-card__tag arena-card__tag--gold">KEYNOTES</span>
+            </div>
+            <div class="arena-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+              </svg>
+            </div>
+            <h3 class="arena-card__title">The Lecture Series</h3>
+            <p class="arena-card__desc">
+              Live dialogues with Nobel laureates, aerospace pioneers, AI architects, and global changemakers shaping humanity's next era.
+            </p>
+            <div class="arena-card__foot">
+              <span>STATUS: LINEUP LIVE</span>
+              <a href="#register" class="arena-card__link">Claim Pass &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CYBERNETIC CORE SYSTEMS (Interactive HUD Diagnostics)
+         ========================================================= -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">02 // CYBORG INTERFACE</span>
+          <h2 class="section-head__title">Quantum Neural Core</h2>
+          <p class="section-head__sub">
+            Toggle subsystems to inspect live cybernetic architecture diagnostics powering the Techfest Nexus.
+          </p>
+        </div>
+
+        <div class="core-grid">
+          <div class="core-visual" data-reveal>
+            <div class="core-visual__frame">
+              <img
+                src="assets/cyber-core.jpg"
+                alt="3D Quantum Neural Processor Core with glowing cyan optical filaments"
+                class="core-visual__img"
+              />
+              <div class="core-visual__hud">
+                <span id="core-hud-code">MODULE // NEURAL-CORTEX-X9</span>
+                <span class="core-visual__status">OPTIMAL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="core-panel" data-reveal>
+            <div class="core-tabs" role="tablist" aria-label="Cybernetic Subsystems">
+              <button type="button" class="core-tab is-active" role="tab" aria-selected="true" data-core="cortex">
+                01. Neural Cortex
+              </button>
+              <button type="button" class="core-tab" role="tab" aria-selected="false" data-core="chassis">
+                02. Bio-Titanium
+              </button>
+              <button type="button" class="core-tab" role="tab" aria-selected="false" data-core="telemetry">
+                03. Quantum Link
+              </button>
+            </div>
+
+            <div class="core-details">
+              <h3 class="core-details__title" id="core-title">Synaptic Neural Cortex v4</h3>
+              <p class="core-details__desc" id="core-desc">
+                Ultra-low-latency photonic neural bridge capable of processing real-time multi-sensor fusion, swarm robotics kinematics, and adaptive AI inference at the edge.
+              </p>
+
+              <div class="telemetry-bars">
+                <div class="telemetry-item">
+                  <div class="telemetry-item__meta">
+                    <span id="bar-1-label">Synaptic Bandwidth</span>
+                    <span id="bar-1-val">96%</span>
+                  </div>
+                  <div class="telemetry-track">
+                    <div class="telemetry-fill" id="bar-1-fill" style="width: 96%"></div>
+                  </div>
+                </div>
+
+                <div class="telemetry-item">
+                  <div class="telemetry-item__meta">
+                    <span id="bar-2-label">Thermal Stability</span>
+                    <span id="bar-2-val">89%</span>
+                  </div>
+                  <div class="telemetry-track">
+                    <div class="telemetry-fill" id="bar-2-fill" style="width: 89%"></div>
+                  </div>
+                </div>
+
+                <div class="telemetry-item">
+                  <div class="telemetry-item__meta">
+                    <span id="bar-3-label">Autonomous Precision</span>
+                    <span id="bar-3-val">94%</span>
+                  </div>
+                  <div class="telemetry-track">
+                    <div class="telemetry-fill" id="bar-3-fill" style="width: 94%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="core-specs-row">
+                <div class="spec-chip">
+                  <span class="spec-chip__k">LATENCY</span>
+                  <span class="spec-chip__v" id="spec-latency">0.12 ms</span>
+                </div>
+                <div class="spec-chip">
+                  <span class="spec-chip__k">ARCHITECTURE</span>
+                  <span class="spec-chip__v" id="spec-arch">Photonic-RISC</span>
+                </div>
+                <div class="spec-chip">
+                  <span class="spec-chip__k">ENCRYPTION</span>
+                  <span class="spec-chip__v" id="spec-sec">PQ-256 Mesh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FESTIVAL PROTOCOL / SCHEDULE
+         ========================================================= -->
+    <section class="section section--alt" id="timeline">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">03 // EXECUTION PROTOCOL</span>
+          <h2 class="section-head__title">Festival &amp; CA Roadmap</h2>
+          <p class="section-head__sub">
+            Switch phases to view pre-fest Campus Ambassador checkpoints and the three-day IIT Bombay convergence schedule.
+          </p>
+        </div>
+
+        <div class="phase-controls" role="tablist" aria-label="Mission Phases" data-reveal>
+          <button type="button" class="phase-btn is-active" data-phase="phase1" role="tab" aria-selected="true">
+            Phase 01 // CA Onboarding
+          </button>
+          <button type="button" class="phase-btn" data-phase="phase2" role="tab" aria-selected="false">
+            Phase 02 // Day 1 &amp; 2 Arenas
+          </button>
+          <button type="button" class="phase-btn" data-phase="phase3" role="tab" aria-selected="false">
+            Phase 03 // Grand Finale
+          </button>
+        </div>
+
+        <div class="timeline-board" id="timeline-board" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT TECHFEST (Legacy & Patronage)
+         ========================================================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div data-reveal>
+          <span class="section-head__eyebrow">04 // ABOUT TECHFEST</span>
+          <h2 class="section-head__title">A Legacy of Innovation Since 1998</h2>
+          <p class="about-copy">
+            Organized entirely by the student community of <strong>IIT Bombay</strong>, Techfest is Asia's largest science and technology festival—uniting students, researchers, and global tech pioneers across three unforgettable days at Powai.
+          </p>
+          <div class="patron-pills">
+            <span class="patron-pill">IIT BOMBAY STUDENT BODY</span>
+            <span class="patron-pill">GLOBAL STEM COMMUNITY</span>
+            <span class="patron-pill">30TH MILESTONE EDITION</span>
+          </div>
+        </div>
+
+        <div class="about-stats" data-reveal>
+          <div class="stat-box">
+            <span class="stat-box__num">30<sup>th</sup></span>
+            <span class="stat-box__label">Milestone Edition</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__num">4</span>
+            <span class="stat-box__label">Core Tech Verticals</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__num">3 DAYS</span>
+            <span class="stat-box__label">Dec 16–18 • Powai</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__num">CA</span>
+            <span class="stat-box__label">Nationwide Network</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAMPUS AMBASSADOR PORTAL & LIVE CYBER-PASS
+         ========================================================= -->
+    <section class="section section--alt" id="register">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__eyebrow">05 // CAMPUS AMBASSADOR PORTAL</span>
+          <h2 class="section-head__title">Mint Your Techfest Cyber-Pass</h2>
+          <p class="section-head__sub">
+            Enter your details below to preview your holographic IIT Bombay Techfest Cyber-Pass in real time.
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <form class="portal-form" id="cyber-form" data-reveal novalidate>
+            <div class="form-row">
+              <label for="ca-name">OPERATIVE NAME</label>
+              <input type="text" id="ca-name" name="name" placeholder="e.g., Shreyansh Verma" maxlength="32" required />
+            </div>
+
+            <div class="form-row">
+              <label for="ca-institute">INSTITUTE / CAMPUS NODE</label>
+              <input type="text" id="ca-institute" name="institute" placeholder="e.g., IIT Bombay / Partner Institute" maxlength="40" required />
+            </div>
+
+            <div class="form-row form-row--split">
+              <div>
+                <label for="ca-email">EMAIL ADDRESS</label>
+                <input type="email" id="ca-email" name="email" placeholder="operative@campus.edu" required />
+              </div>
+              <div>
+                <label for="ca-track">PRIMARY VERTICAL</label>
+                <select id="ca-track" name="track">
+                  <option value="COMPETITIONS">Competitions</option>
+                  <option value="WORKSHOPS">Workshops</option>
+                  <option value="EXHIBITIONS">Exhibitions</option>
+                  <option value="CA-AMBASSADOR">Campus Ambassador</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--full">
+              Authorize &amp; Generate Cyber-Pass
+            </button>
+          </form>
+
+          <div class="pass-preview-wrap" data-reveal>
+            <div class="cyber-pass" id="cyber-pass">
+              <div class="cyber-pass__glare" aria-hidden="true"></div>
+              <div class="cyber-pass__header">
+                <span class="cyber-pass__org">TECHFEST // IIT BOMBAY</span>
+                <span class="cyber-pass__badge" id="pass-track">COMPETITIONS</span>
+              </div>
+
+              <div class="cyber-pass__body">
+                <div class="cyber-pass__chip" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cyber-pass__id">
+                  <span class="label">PASS IDENTIFIER</span>
+                  <span class="val" id="pass-code">TF-30-CYB-8049</span>
+                </div>
+              </div>
+
+              <div class="cyber-pass__holder">
+                <div>
+                  <span class="label">OPERATIVE</span>
+                  <div class="holder-name" id="pass-name">SHREYANSH // CA</div>
+                </div>
+                <div>
+                  <span class="label">CAMPUS NODE</span>
+                  <div class="holder-inst" id="pass-inst">IIT BOMBAY NETWORK</div>
+                </div>
+              </div>
+
+              <div class="cyber-pass__footer">
+                <span>EDITION: 30TH • DEC 16–18</span>
+                <span class="cyber-pass__barcode" aria-hidden="true">|| ||| | |||| || | |||</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand__main">TECHFEST // IIT BOMBAY</div>
+        <p class="footer__copy">
+          30th Edition Cyborg-Themed Landing Page inspired by techfest.org — built for the Campus Ambassador Program.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#hero">Home</a>
+        <a href="#verticals">Events</a>
+        <a href="#architecture">Cyborg Core</a>
+        <a href="#timeline">Schedule</a>
+        <a href="#about">About Us</a>
+        <a href="#register">CA Portal</a>
+      </div>
+
+      <div class="footer__actions">
+        <button type="button" class="btn btn--gold-outline btn--sm" id="replay-loader">
+          Replay Loading Screen
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
